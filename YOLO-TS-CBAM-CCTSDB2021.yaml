@@ -1,0 +1,69 @@
+# YOLO-TS with CBAM - CCTSDB2021 Training Configuration
+# Optimized for Chinese Traffic Sign Detection Benchmark 2021
+
+# Model configuration
+model: ./YOLO-TS-CBAM.yaml
+
+# Data configuration (CCTSDB2021)
+data: ./CCTSDB2021.yaml
+
+# Training parameters
+epochs: 100
+batch: 8
+imgsz: 640
+device: 0
+
+# =============================================================================
+# OPTIMIZED DATA AUGMENTATION FOR CCTSDB2021
+# =============================================================================
+
+# HSV - More color variation for traffic signs
+hsv_h: 0.015  # Hue
+hsv_s: 0.9    # Increased saturation
+hsv_v: 0.6    # Increased brightness
+
+# Geometric transformations
+degrees: 10.0      # Rotation
+translate: 0.15    # Translation
+scale: 0.8         # Scale
+shear: 2.0         # Shear
+perspective: 0.0005  # Perspective
+
+# Flip
+flipud: 0.0        # No vertical flip
+fliplr: 0.5        # Horizontal flip
+
+# Mosaic & MixUp
+mosaic: 1.0       # Mosaic (strong augmentation)
+mixup: 0.15        # MixUp
+
+# Copy-paste
+copy_paste: 0.1    # Copy-paste
+
+# =============================================================================
+# LOSS WEIGHTS
+# =============================================================================
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+# =============================================================================
+# TRAINING STABILITY
+# =============================================================================
+label_smoothing: 0.0
+close_mosaic: 10
+
+# Warmup
+warmup_epochs: 3
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# =============================================================================
+# OPTIMIZER SETTINGS
+# =============================================================================
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+cos_lr: True

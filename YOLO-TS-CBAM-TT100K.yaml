@@ -1,0 +1,74 @@
+# YOLO-TS with CBAM - Optimized Training Configuration
+# Enhanced data augmentation for traffic sign detection
+
+# Model configuration
+model: ./YOLO-TS-CBAM.yaml
+
+# Data configuration
+data: ./TT100K-2016.yaml
+
+# Training parameters
+epochs: 100
+batch: 8
+imgsz: 640
+device: 0
+
+# =============================================================================
+# OPTIMIZED DATA AUGMENTATION
+# =============================================================================
+
+# HSV (Hue, Saturation, Value) augmentation
+# Increased range for more color variation
+hsv_h: 0.015  # Hue (reduced from default 0.015 for traffic signs)
+hsv_s: 0.9    # Saturation (increased from 0.7 for more color diversity)
+hsv_v: 0.6    # Value/Brightness (increased from 0.4)
+
+# Geometric transformations
+degrees: 10.0      # Rotation (+/- degrees)
+translate: 0.15    # Translation (+/- fraction, increased from 0.1)
+scale: 0.8         # Scale (+/- gain)
+shear: 2.0         # Shear (+/- degrees)
+perspective: 0.0005  # Perspective (reduced from 0.001 to preserve sign shape)
+
+# Flip augmentation
+flipud: 0.0        # No vertical flip (traffic signs don't need it)
+fliplr: 0.5       # Horizontal flip (probability)
+
+# Mosaic augmentation (combines 4 images)
+mosaic: 1.0       # Mosaic probability (keep at 1.0 for strong augmentation)
+
+# MixUp augmentation (blends two images)
+mixup: 0.15       # MixUp probability (new - adds image blending)
+
+# Copy-paste augmentation (for object detection)
+copy_paste: 0.1   # Copy-paste probability
+
+# =============================================================================
+# LOSS WEIGHTS (optimized for small object detection)
+# =============================================================================
+box: 7.5   # Box loss gain
+cls: 0.5   # Class loss gain
+dfl: 1.5   # DFL loss gain
+
+# =============================================================================
+# TRAINING STABILITY
+# =============================================================================
+label_smoothing: 0.0   # Label smoothing
+close_mosaic: 10       # Disable mosaic in last 10 epochs
+
+# Warmup
+warmup_epochs: 3
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# =============================================================================
+# OPTIMIZER SETTINGS
+# =============================================================================
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+
+# Scheduler
+cos_lr: True
